@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>✅ IMTIXAANO SHAHAADI</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  
+  <style>
+    /* Enhanced styles for professional PDF generation */
+    .pdf-generation-section {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+      border: 1px solid #e0f2fe;
+    }
+    
+    .pdf-status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    
+    .pdf-status-indicator.success {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    
+    .pdf-status-indicator.processing {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+    
+    .pdf-status-indicator.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+    
+    .loading-spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid #e5e7eb;
+      border-top-color: #3b82f6;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      display: inline-block;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    .enhanced-download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 25px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 600;
+      margin-top: 15px;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .enhanced-download-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+      text-decoration: none;
+      color: white;
+    }
+    
+    .enhanced-download-link:active {
+      transform: translateY(0);
+    }
+    
+    .pdf-preview-info {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 15px;
+      font-size: 14px;
+      color: #475569;
+    }
+    
+    .pdf-preview-info h4 {
+      margin: 0 0 10px 0;
+      color: #1e293b;
+      font-size: 16px;
+    }
+    
+    .pdf-features-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0 0;
+    }
+    
+    .pdf-features-list li {
+      padding: 5px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .pdf-features-list li:before {
+      content: "✓";
+      color: #10b981;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <div class="quiz-header">
+      <div class="logo-container">
+        <img src="https://res.cloudinary.com/dsnlshm9k/image/upload/v1753346290/imt2_oxonpp.png" alt="ImtixaanoF8 Logo" class="logo">
+      </div>
+      <h1>IMTIXAAN SHAHAADI</h1>
+      <div class="user-info">
+        <div class="user-name">Soodhawaw: <span id="display-username">--</span></div>
+        <div class="subject-name">Maadada: <span id="display-subject">--</span></div>
+        <div class="subject-visits">La booqday: <span id="subject-visit-count">0</span></div>
+      </div>
+    </div>
+
+    <div class="quiz-body">
+      <!-- LOGIN -->
+      <div id="login-section" class="">
+        <div class="login-card">
+          <h2>GAL KOONTADA</h2>
+          <p id="login-success-message" style="color: green; font-weight: bold;"></p>
+          <form id="login-form">
+            <div class="input-group">
+              <input type="text" id="username-input" placeholder="Magac" required>
+            </div>
+            <div class="input-group">
+              <input type="password" id="password-input" placeholder="Ereyga isrta ah " required>
+            </div>
+            <button type="submit" class="btn btn-primary">GUDUB</button>
+            <p id="login-error" class="error-message"></p>
+          </form>
+          <p style="margin-top: 1rem;">Akoon ma lihid? <a href="#" id="show-registration-link">Sameyso Hadda</a></p>
+        </div>
+      </div>
+
+      <!-- REGISTER -->
+      <div id="registration-section" class="hide">
+        <div class="login-card">
+          <h2>SAMEYSO KOONTO</h2>
+		  <p>
+		  <h7><b style="color: Red;">* </b><b/>EREYGA SIRTA AH WAA IN UU NOQDAA TIROOYIN IYO XARFO.</h7>
+          <form id="registration-form">
+            <div class="input-group">
+              <input type="text" id="new-username-input" placeholder="Gali Magac " required>
+            </div>
+            <div class="input-group">
+              <input type="password" id="new-password-input" placeholder="Erayga Sir ah" required>
+            </div>
+            <div class="input-group">
+              <input type="password" id="confirm-password-input" placeholder="Ku celi Eraygii Sirta" required>
+            </div>
+            <div class="input-group">
+              <select id="exam-type-input" required>
+                <option value="">Xulo Shakhsiyad</option>
+                <option value="F-8aad">Arday</option>
+                <option value="F-8aad">Bare</option>
+                <option value="F-8aad">Waalid</option>
+               
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">DIIWAANGELI</button>
+            <p id="registration-error" class="error-message"></p>
+          </form>
+          <p class="privacy-link-container">Fadlan Aqri <a href="#" class="show-privacy-policy-link">Habraac</a>.</p>
+          <p style="margin-top: 1rem;">Hadda Akoon ayaad leedahay? <a href="#" id="show-login-link">Ka gal halkan</a></p>
+        </div>
+      </div>
+
+      <!-- SUBJECT PICK -->
+      <div id="sheet-selection-section" class="hide">
+        <div class="sheet-selection-card">
+          <h2>DOORO MAADO</h2>
+          <p id="welcome-message"></p>
+          <form id="sheet-selection-form">
+            <div class="input-group">
+              <select id="sheet-dropdown" required>
+                <option value="">Dooro Maado...</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" id="bilaabid-btn">BILAABID</button>
+            <p id="sheet-error" class="error-message"></p>
+          </form>
+        </div>
+      </div>
+
+      <!-- QUIZ -->
+      <div id="quiz-playing-section" class="hide">
+        <div class="quiz-status-header">
+          <div class="quiz-progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+            <span id="progress-text" class="progress-text"></span>
+          </div>
+          <div id="timer" class="timer hide">
+            <i class="fas fa-clock"></i> <span id="time-display">--</span>s
+          </div>
+        </div>
+        <div class="question-card">
+          <i id="guidance-icon" class="fas fa-info-circle guidance-icon" title="Hagaha Maadada"></i>
+          <div id="question-image-container" class="question-image-container hide">
+            <img id="question-image" src="" alt="Sawirka Su'aasha">
+          </div>
+          <p class="question-text" id="question-text"></p>
+          <div id="options-container" class="options-container"></div>
+        </div>
+        <div id="rationale-container" class="rationale-container hide">
+          <p id="rationale-text" class="rationale-text"></p>
+        </div>
+        <div class="quiz-navigation">
+          <button id="next-btn" class="btn btn-primary" disabled>Xiga <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div id="results-section" class="hide">
+        <div class="results-card">
+          <h2>NATIIJADA</h2>
+          <div class="results-summary">
+            <div class="result-box correct">
+              <span class="count" id="correct-count">0</span>
+              <span class="label">SAX</span>
+            </div>
+            <div class="result-box wrong">
+              <span class="count" id="wrong-count">0</span>
+              <span class="label">QALAD</span>
+            </div>
+          </div>
+
+          <div class="percentage-score" id="percentage-score">0%</div>
+
+          <!-- Enhanced PDF Generation Section -->
+          <div class="pdf-generation-section">
+            <h3 style="margin: 0 0 15px 0; color: #1e293b;">📄 UJEEDADDA BARNAMIJKAN</h3>
+            <div class="pdf-preview-info">
+              <h4>WAXAA LOOGU TALAGALAY:</h4>
+              <ul class="pdf-features-list">
+                <li>Kor u qaadista aqoontaada</li>
+				<li>Ogaanshaha heerkaaga</li>
+				<li>Isu diyaarinta imtixaanka</li>
+				<li>Is tijaabin bilow ah</li>
+				<li>Fikrad ka helida imtixaanka</li>
+				<li>Hadafkeennu waa guushaada</li>
+							  </ul>
+            </div>
+            
+            <div id="pdf-download-link-container"></div>
+            
+            <button id="generate-pdf-btn" class="enhanced-download-link">
+              <i class="fas fa-file-pdf"></i>
+              <span>DEGSO PDF</span>
+            </button>
+            
+            <div id="pdf-status-container"></div>
+          </div>
+
+          <div class="results-actions">
+            <button id="restart-quiz-btn" class="btn btn-secondary"><i class="fas fa-redo"></i> Mar kale bilow</button>
+          </div>
+
+          <div class="chart-section">
+            <h3>SAWIRKA NATIIJADA</h3>
+            <div class="chart-container">
+              <canvas id="results-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="questions-review-container">
+            <h3>FAAHFAAHIN NATIIJADA</h3>
+            <div class="review-filters">
+              <button class="filter-btn active" data-filter="all">Dhammaan</button>
+              <button class="filter-btn" data-filter="correct">Saxda ah</button>
+              <button class="filter-btn" data-filter="wrong">Qald ah</button>
+            </div>
+            <div id="questions-review-cards-container" class="questions-review-cards-container"></div>
+          </div>
+
+          <div class="table-section">
+            <h3>SHAXDA NATIIJADA</h3>
+            <div class="table-container">
+              <table class="results-table">
+                <thead>
+                  <tr>
+                    <th data-label="Su'aasha">Su'aasha</th>
+                    <th data-label="Jawaabtaada">Jawaabtaada</th>
+                    <th data-label="Jawaabta Saxda ah">Jawaabta Saxda ah</th>
+                    <th data-label="Xaalad">Xaalad</th>
+                  </tr>
+                </thead>
+                <tbody id="results-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Policy Modal -->
+    <div id="privacy-policy-modal" class="modal-overlay hide">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>IMTIXAAN SHAHAADI</h2>
+        <button id="close-privacy-policy-btn" class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+      <p><strong></strong> August 15, 2025</p>
+        <h4>1. HORDHAC</h4>
+        <b>Barnaamijkan waxa uu kaa caawinayaa in aad ogaato heerkaagi aqoon si aad ugu diyaar garowdo mustabalka iyo imtixaanada shahaadiga ee kugu soo wajahan, waxa uu ahmiyad buuxda siinaysaa ardayda fasalada shahaadiga ee dhaxe iyo sare</b>
+        <h4>2. SIDA UU U SHAQEYO</h4>  
+        <ul>
+          <li><strong>Sameeso</strong> username iyo password.</li>
+          <li><strong>Xulo lab ama dhidig</strong> .</li>
+          <li><strong>Xulo</strong> maadadda aad rabto.</li>
+          <li><strong>su'aalkasta waa</strong> 1 daqiiqad.</li>
+          <li><strong>Hel natiijada</strong> Soorogo PDF ka.</li>
+        </ul>
+        <h4>3. MAADOOYINKA DUGSIGA DHEXE</h4>
+        <ul>
+          <li>Tarbiya.</li>
+          <li>Carabi.</li>
+          <li>Af-Soomaali.</li>
+          <li>Saynis.</li>
+          <li>Cilmi bulsho.</li>
+          <li>English.</li>
+          <li>Tignooloji.</li>
+          <li>Xisaab.</li>
+
+        </ul>
+        <h4>4. MAADOOYINKA DUGSIGA SARE</h4>
+
+        <li>Islamic</li>
+        <li>Mathematics</li>
+        <li>Physics</li>
+        <li>Chemistry</li>
+        <li>Biology</li>
+        <li>Social Studies</li>
+        <li>English Language</li>
+        <li>Somali Language</li>
+        <li>Technology</li>
+        <li>Geography</li>
+        <li>History</li>
+        <li>Business Studies</li>
+
+
+        <p>Maado kasta oo aad imtixaankeda gasho waxaa loo xisaabindonaa +1</p>
+        <h4>5. GUNAANUD</h4>
+        <p>Waan ku faraxsanahay in aan kaalin ka qaato hormarkaaga iyo hormarka Ardayda soomaaliyeed meelkasta oo ay joogan, waxaana u rajeynayaa guul iyo hormar</p>
+        <h4>6. NALA XIRIIR</h4>
+        <p><strong>Baraha hoose ku qoran</strong></p>
+      
+        <li>61 5 69 41 48</li> 
+        <li>cabdala@live.com</li>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guidance Modal -->
+  <div id="guidance-modal" class="modal-overlay hide">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title-with-logo">
+          <img src="https://res.cloudinary.com/dsnlshm9k/image/upload/v1753346290/imt2_oxonpp.png" alt="Logo" class="modal-logo">
+          <h2 id="guidance-modal-title">Hagaha Maadada</h2>
+        </div>
+        <button id="close-guidance-modal-btn" class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body" id="guidance-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Load the enhanced professional PDF generator -->
+  <script src="enhanced_pdf_generator.js"></script>
+  <!-- Load the original obfuscated script -->
+  <script src="secure_script_obfuscated.js"></script>
+  
+  <script>
+    // Enhanced PDF generation integration (existing code)
+    document.addEventListener("DOMContentLoaded", function() {
+      // Override the original PDF generation function
+      if (typeof generateAndDownloadPdf !== "undefined") {
+        window.originalGenerateAndDownloadPdf = generateAndDownloadPdf;
+        generateAndDownloadPdf = generateAndDownloadEnhancedPDF;
+      }
+      
+      // Enhanced button event handler
+      const generatePdfBtn = document.getElementById("generate-pdf-btn");
+      if (generatePdfBtn) {
+        // Remove existing event listeners
+        generatePdfBtn.replaceWith(generatePdfBtn.cloneNode(true));
+        const newBtn = document.getElementById("generate-pdf-btn");
+        
+        newBtn.addEventListener("click", function(e) {
+          e.preventDefault();
+          
+          // Add status indicator
+          const statusContainer = document.getElementById("pdf-status-container");
+          if (statusContainer) {
+            statusContainer.innerHTML = '<div class="pdf-status-indicator processing"><div class="loading-spinner"></div> PDF-ka waa la sameynayaa...</div>';
+          }
+          
+          // Generate enhanced PDF
+          try {
+            generateAndDownloadEnhancedPDF(false);
+            
+            // Update status after generation
+            setTimeout(() => {
+              if (statusContainer) {
+                statusContainer.innerHTML = '<div class="pdf-status-indicator success"><i class="fas fa-check-circle"></i> PDF-ka si guul leh loo sameeyay!</div>';
+              }
+            }, 1000);
+            
+          } catch (error) {
+            console.error("PDF generation failed:", error);
+            if (statusContainer) {
+              statusContainer.innerHTML = '<div class="pdf-status-indicator error"><i class="fas fa-exclamation-triangle"></i> Khalad ayaa dhacay. Isku day mar kale.</div>';
+            }
+          }
+        });
+      }
+      
+      // Auto-generate PDF when results are shown (optional)
+      const resultsSection = document.getElementById("results-section");
+      if (resultsSection) {
+        const observer = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type === "attributes" && mutation.attributeName === "class") {
+              if (!resultsSection.classList.contains("hide")) {
+                // Results section is now visible
+                console.log("Results section is now visible - PDF generation triggered.");
+                // generateAndDownloadEnhancedPDF(true); // Auto-download
+              }
+            }
+          });
+        });
+        observer.observe(resultsSection, { attributes: true });
+      }
+    });
+
+    // NEW: Loading animation for BILAABID button
+    document.addEventListener("DOMContentLoaded", function() {
+      const bilaabidBtn = document.getElementById("bilaabid-btn");
+      const sheetSelectionForm = document.getElementById("sheet-selection-form");
+      const quizPlayingSection = document.getElementById("quiz-playing-section");
+
+      if (sheetSelectionForm && bilaabidBtn && quizPlayingSection) {
+        sheetSelectionForm.addEventListener('submit', function(e) {
+          // Do NOT prevent default here, let the original script handle the submission
+          
+          bilaabidBtn.disabled = true;
+          bilaabidBtn.classList.add('loading');
+          bilaabidBtn.innerHTML = '<span class="spinner"></span> BILAABID...';
+
+          let timeoutId;
+
+          const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+              if (mutation.type === "attributes" && mutation.attributeName === "class") {
+                if (!quizPlayingSection.classList.contains("hide")) {
+                  // quiz-playing-section is now visible, so the quiz has started
+                  bilaabidBtn.disabled = false;
+                  bilaabidBtn.classList.remove('loading');
+                  bilaabidBtn.innerHTML = 'BILAABID'; // Revert to original text
+                  observer.disconnect(); // Stop observing once done
+                  clearTimeout(timeoutId); // Clear the fallback timeout
+                }
+              }
+            });
+          });
+          observer.observe(quizPlayingSection, { attributes: true });
+
+          // Fallback: If quiz-playing-section doesn't become visible within 5 seconds,
+          // assume an error occurred and revert the button state.
+          timeoutId = setTimeout(() => {
+            if (bilaabidBtn.classList.contains('loading')) {
+              bilaabidBtn.disabled = false;
+              bilaabidBtn.classList.remove('loading');
+              bilaabidBtn.innerHTML = 'BILAABID';
+              observer.disconnect(); // Stop observing
+              console.warn("Loading animation timed out for BILAABID button. Quiz section did not become visible.");
+            }
+          }, 5000); // 5 seconds timeout
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+

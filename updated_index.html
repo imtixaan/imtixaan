@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>✅ IMTIXAANO F8</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="quiz-container">
+    <div class="quiz-header">
+      <div class="logo-container">
+        <img src="https://res.cloudinary.com/dsnlshm9k/image/upload/v1753346290/imt2_oxonpp.png" alt="ImtixaanoF8 Logo" class="logo">
+      </div>
+      <h1>✍️ IMTIXAANO F8</h1>
+      <div class="user-info">
+        <div class="user-name">Welcome: <span id="display-username">--</span></div>
+        <div class="subject-name">Maadada: <span id="display-subject">--</span></div>
+        <div class="subject-visits">Lagalay (Maadadan): <span id="subject-visit-count">0</span></div>
+      </div>
+    </div>
+
+    <div class="quiz-body">
+      <!-- LOGIN -->
+      <div id="login-section" class="">
+        <div class="login-card">
+          <h2>GELI AKOONKAAGA</h2>
+          <p id="login-success-message" style="color: green; font-weight: bold;"></p>
+          <form id="login-form">
+            <div class="input-group">
+              <input type="text" id="username-input" placeholder="Magacaaga" required>
+            </div>
+            <div class="input-group">
+              <input type="password" id="password-input" placeholder="Eraygaaga Sirta ah" required>
+            </div>
+            <button type="submit" class="btn btn-primary">GUDUB</button>
+            <p id="login-error" class="error-message"></p>
+          </form>
+          <p style="margin-top: 1rem;">Akoon ma lihid? <a href="#" id="show-registration-link">Sameyso Akoon Cusub</a></p>
+        </div>
+      </div>
+
+      <!-- REGISTER -->
+      <div id="registration-section" class="hide">
+        <div class="login-card">
+          <h2>SAMEYSO AKOON CUSUB</h2>
+          <form id="registration-form">
+            <div class="input-group">
+              <input type="text" id="new-username-input" placeholder="Dooro Magac Isticmaal" required>
+            </div>
+            <div class="input-group">
+              <input type="password" id="new-password-input" placeholder="Dooro Eray Sir ah" required>
+            </div>
+            <div class="input-group">
+              <input type="password" id="confirm-password-input" placeholder="Ku celi Eraygii Sirta" required>
+            </div>
+            <div class="input-group">
+              <select id="exam-type-input" required>
+                <option value="">Dooro Nooca Imtixaanka</option>
+                <option value="Imtixaan Dhexe">Imtixaan Dhexe</option>
+                <option value="Imtixaan Dhammaad">Imtixaan Dhammaad</option>
+                <option value="Imtixaan Tijaabo">Imtixaan Tijaabo</option>
+                <option value="8aad">Imtixaan Guud111</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">DIIWAANGELI</button>
+            <p id="registration-error" class="error-message"></p>
+          </form>
+          <p class="privacy-link-container">Markaad isdiiwaangeliso, waxaad oggolaatay <a href="#" class="show-privacy-policy-link">Siyaasadda Asturnaanta</a>.</p>
+          <p style="margin-top: 1rem;">Hadda Akoon ayaad leedahay? <a href="#" id="show-login-link">Gal halkan</a></p>
+        </div>
+      </div>
+
+      <!-- SUBJECT PICK -->
+      <div id="sheet-selection-section" class="hide">
+        <div class="sheet-selection-card">
+          <h2>DOORO MAADO</h2>
+          <p id="welcome-message"></p>
+          <form id="sheet-selection-form">
+            <div class="input-group">
+              <select id="sheet-dropdown" required>
+                <option value="">Dooro Maado...</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">BILAABID</button>
+            <p id="sheet-error" class="error-message"></p>
+          </form>
+        </div>
+      </div>
+
+      <!-- QUIZ -->
+      <div id="quiz-playing-section" class="hide">
+        <div class="quiz-status-header">
+          <div class="quiz-progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+            <span id="progress-text" class="progress-text"></span>
+          </div>
+          <div id="timer" class="timer hide">
+            <i class="fas fa-clock"></i> <span id="time-display">--</span>s
+          </div>
+        </div>
+        <div class="question-card">
+          <i id="guidance-icon" class="fas fa-info-circle guidance-icon" title="Hagaha Maadada"></i>
+          <div id="question-image-container" class="question-image-container hide">
+            <img id="question-image" src="" alt="Sawirka Su'aasha">
+          </div>
+          <p class="question-text" id="question-text"></p>
+          <div id="options-container" class="options-container"></div>
+        </div>
+        <div id="rationale-container" class="rationale-container hide">
+          <p id="rationale-text" class="rationale-text"></p>
+        </div>
+        <div class="quiz-navigation">
+          <button id="next-btn" class="btn btn-primary" disabled>Xiga <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div id="results-section" class="hide">
+        <div class="results-card">
+          <h2>Natiijadaada</h2>
+          <div class="results-summary">
+            <div class="result-box correct">
+              <span class="count" id="correct-count">0</span>
+              <span class="label">SAX</span>
+            </div>
+            <div class="result-box wrong">
+              <span class="count" id="wrong-count">0</span>
+              <span class="label">QALAD</span>
+            </div>
+          </div>
+
+          <div class="percentage-score" id="percentage-score">0%</div>
+
+          <div id="pdf-download-link-container"></div>
+          <div class="results-actions">
+            <button id="generate-pdf-btn" class="btn btn-secondary">
+              <span class="btn-text"><i class="fas fa-file-pdf"></i> Soo saar PDF</span>
+              <div class="loading-spinner hide"></div>
+            </button>
+            <button id="restart-quiz-btn" class="btn btn-secondary"><i class="fas fa-redo"></i> Mar kale bilow</button>
+          </div>
+
+          <div class="chart-section">
+            <h3>Sawirka Natiijada</h3>
+            <div class="chart-container">
+              <canvas id="results-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="questions-review-container">
+            <h3>Faahfaahinta Jawaabaha</h3>
+            <div class="review-filters">
+              <button class="filter-btn active" data-filter="all">Dhammaan</button>
+              <button class="filter-btn" data-filter="correct">Kuwooda Saxda ah</button>
+              <button class="filter-btn" data-filter="wrong">Kuwooda Qaldan</button>
+            </div>
+            <div id="questions-review-cards-container" class="questions-review-cards-container"></div>
+          </div>
+
+          <div class="table-section">
+            <h3>Shaxda Natiijada</h3>
+            <div class="table-container">
+              <table class="results-table">
+                <thead>
+                  <tr>
+                    <th data-label="Su'aasha">Su'aasha</th>
+                    <th data-label="Jawaabtaada">Jawaabtaada</th>
+                    <th data-label="Jawaabta Saxda ah">Jawaabta Saxda ah</th>
+                    <th data-label="Xaalad">Xaalad</th>
+                  </tr>
+                </thead>
+                <tbody id="results-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Policy Modal -->
+  <div id="privacy-policy-modal" class="modal-overlay hide">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Siyaasadda Asturnaanta</h2>
+        <button id="close-privacy-policy-btn" class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Taariikhda Cusboonaysiinta:</strong> August 12, 2025</p>
+        <h4>1. Hordhac</h4>
+        <p>IMTIXAANO F8 ("annaga," "codsiga") waxay ahmiyad siinaysaa asturnaanta macluumaadkaaga...</p>
+        <h4>2. Macluumaadka Aan Ururino</h4>
+        <ul>
+          <li><strong>Macluumaadka Akoonka:</strong> username iyo password.</li>
+          <li><strong>Macluumaadka Imtixaanka:</strong> nooca, maadada, natiijooyinka, iwm.</li>
+        </ul>
+        <h4>3. Sida Aan u Isticmaalno</h4>
+        <ul>
+          <li>Inaan kuu siino adeegga imtixaanka.</li>
+          <li>Inaan soo bandhigno natiijada iyo PDF-ka.</li>
+          <li>Horumarinta tayada adeegga.</li>
+        </ul>
+        <h4>4. La Wadaagidda & Keydinta</h4>
+        <p>Xogta waxaa lagu keydiyaa Google Sheets (database). Ma la wadaagno suuqgeyn.</p>
+        <h4>5. Xuquuqdaada</h4>
+        <p>Waxaad codsan kartaa xaqiijin ama tirtirid xogtaada.</p>
+        <h4>6. Nala Soo Xiriir</h4>
+        <p><strong>[Geli emailkaaga]</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guidance Modal -->
+  <div id="guidance-modal" class="modal-overlay hide">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title-with-logo">
+          <img src="https://res.cloudinary.com/dsnlshm9k/image/upload/v1753346290/imt2_oxonpp.png" alt="Logo" class="modal-logo">
+          <h2 id="guidance-modal-title">Hagaha Maadada</h2>
+        </div>
+        <button id="close-guidance-modal-btn" class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body" id="guidance-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Load the new professional PDF generator -->
+  <script src="pdf_generator.js"></script>
+  <!-- Load the original obfuscated script but override PDF generation -->
+  <script src="secure_script_obfuscated.js"></script>
+  
+  <script>
+    // Override the PDF generation function with our professional version
+    if (typeof generateAndDownloadPdf !== 'undefined') {
+      // Replace the original function
+      generateAndDownloadPdf = generateAndDownloadProfessionalPDF;
+    }
+    
+    // Also ensure the button click handler uses our new function
+    document.addEventListener('DOMContentLoaded', function() {
+      const generatePdfBtn = document.getElementById('generate-pdf-btn');
+      if (generatePdfBtn) {
+        // Remove existing event listeners and add our new one
+        generatePdfBtn.replaceWith(generatePdfBtn.cloneNode(true));
+        const newBtn = document.getElementById('generate-pdf-btn');
+        newBtn.addEventListener('click', function() {
+          generateAndDownloadProfessionalPDF(false);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+
